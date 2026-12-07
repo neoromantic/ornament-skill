@@ -22,7 +22,7 @@ Where they conflict, the project section wins.
 Use the project section's native commands for checks, offline tests and builds:
 
 - Bun: `bun run <script>` (`check`, or `lint` and `typecheck`; `test`, `test:e2e`, `build`).
-  `bun run format` formats; `check` fails on unformatted code and on lint errors.
+  `bun fmt` formats; `check` fails on unformatted code and on lint errors.
 - Python: the documented `uv run` / `uvx` commands, such as pytest, unittest and ruff.
 - Go: the documented `go` commands from `go.mod`. Do not add Bun wrappers for Python or Go.
 - Use Bun, uv or Go modules for installs. Use npm only for `npm publish` and `npm view`.
@@ -73,7 +73,7 @@ Use the project section's native commands for checks, offline tests and builds:
 - `AGENTS.md` is the canonical instruction file. `CLAUDE.md` contains only `@AGENTS.md`.
 - Files marked "managed by devkit" (this block, `SECURITY.md`, `CONTRIBUTING.md`, the PR
   template, `.gitleaks.toml`, `.github/zizmor.yml`, `renovate.json`, `lefthook.yml`, the
-  CI stub, `.oxfmtrc.jsonc`, the `.oxlintrc.devkit*.jsonc` configs and the usage telemetry
+  CI stub, the `.oxlintrc.devkit*.jsonc` configs and the usage telemetry
   clients) are synced from devkit. Change them there, not here.
 
 <!-- /devkit:agents -->
