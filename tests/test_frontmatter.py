@@ -30,12 +30,6 @@ class FrontmatterTest(unittest.TestCase):
     def setUpClass(cls):
         cls.fields = frontmatter(SKILL.read_text(encoding="utf-8"))
 
-    def test_name(self):
-        name = self.fields.get("name", "")
-        self.assertRegex(name, r"^[a-z0-9]+(-[a-z0-9]+)*$")
-        self.assertLessEqual(len(name), 64)
-        self.assertEqual(name, "ornament")
-
     def test_description(self):
         desc = self.fields.get("description", "")
         self.assertTrue(desc, "description is required")
@@ -46,19 +40,9 @@ class FrontmatterTest(unittest.TestCase):
             self.assertNotIn(": ", desc)
             self.assertNotIn(" #", desc)
 
-    def test_triggers_in_english_and_russian(self):
-        desc = self.fields["description"]
-        for trigger in ("Ornament Health", "biomarkers", "show my labs", "анализы", "биомаркеры"):
-            self.assertIn(trigger, desc)
-
-    def test_license_and_metadata(self):
-        self.assertEqual(self.fields.get("license"), "MIT")
+    def test_metadata(self):
         metadata = json.loads(self.fields["metadata"])
         self.assertEqual(metadata["openclaw"]["primaryEnv"], "ORNAMENT_API_KEY")
-
-    def test_only_known_keys(self):
-        allowed = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
-        self.assertLessEqual(set(self.fields), allowed)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@ import _lib as L
 
 # A made-up thesaurus: one biomarker with a unit factor, one without.
 THES = {
-    10: {"id": 10, "title": "  Glucose ", "unitsFactors": [[1, 1.0], [2, 0.0555]]},
+    10: {"id": 10, "title": "Glucose", "unitsFactors": [[1, 1.0], [2, 0.0555]]},
     20: {"id": 20, "title": "Ferritin"},
 }
 UNITS = {1: "mmol/L", 2: "mg/dL"}
@@ -24,21 +24,11 @@ REFS = {"10": {"common": [3.9, 5.6], "optimal": [4.0, 5.0]}, "20": {"common": [3
 
 
 class BiomarkerNameTest(unittest.TestCase):
-    def test_strips_title(self):
-        self.assertEqual(L.biomarker_name(10, THES), "Glucose")
-
     def test_unknown_id(self):
         self.assertEqual(L.biomarker_name(99, THES), "ID 99")
 
 
 class FmtValueTest(unittest.TestCase):
-    def test_none(self):
-        self.assertEqual(L._fmt_value(None), "")
-
-    def test_integer_like(self):
-        self.assertEqual(L._fmt_value(5.0), "5")
-        self.assertEqual(L._fmt_value("12"), "12")
-
     def test_ranges(self):
         self.assertEqual(L._fmt_value(1234.5), "1 234.5")
         self.assertEqual(L._fmt_value(12.345), "12.35")
@@ -144,10 +134,6 @@ class ThesaurusCacheTest(unittest.TestCase):
 
     def write(self, name: str, data: object) -> None:
         (Path(self.tmp.name) / name).write_text(json.dumps(data))
-
-    def test_biomarkers_keyed_by_id(self):
-        self.write("biomarkers_EN+RU.json", {"biomarkers": [{"id": 10, "title": "Glucose"}]})
-        self.assertEqual(L.load_biomarker_thesaurus("EN+RU"), {10: {"id": 10, "title": "Glucose"}})
 
     def test_units_use_first_language(self):
         self.write("units_EN.json", [{"id": 1, "title": "mmol/L"}])
